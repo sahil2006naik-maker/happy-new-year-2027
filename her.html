@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027 — My Answer For You</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-deep: #0b0518;
+      --bg-mid: #1a0f33;
+      --gold: #f6d365;
+      --rose-gold: #fda085;
+      --blush: #e8b4bc;
+      --cream: #fff8ec;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      background: radial-gradient(circle at 50% 0%, #26124b 0%, #150b2b 45%, #0b0518 100%);
+      color: var(--cream);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .font-serif-italic {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #fff3c7 0%, #f6d365 45%, #fda085 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .bg-gold-gradient {
+      background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+    }
+
+    .glass-card {
+      background: rgba(25, 14, 48, 0.6);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(246, 211, 101, 0.28);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 248, 236, 0.14);
+    }
+
+    .nebula-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.36;
+      animation: driftOrb 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -32px) scale(1.12); }
+    }
+
+    /* Full-screen canvases */
+    #skyCanvas,
+    #ambientCanvas,
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #skyCanvas { z-index: 1; }
+    #ambientCanvas { z-index: 2; }
+    #fxCanvas { z-index: 40; }
+
+    /* Enhanced scroll reveal: fade + slide + gentle scale */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px) scale(0.96);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Heartbeat pulse */
+    .heartbeat {
+      display: inline-block;
+      animation: heartBeat 1.8s ease-in-out infinite;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.16); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.12); }
+      70% { transform: scale(1); }
+    }
+
+    /* Multiple Glowing Sky Lanterns */
+    .lantern-main {
+      animation: floatLanternMain 5.8s ease-in-out infinite;
+      filter: drop-shadow(0 0 42px rgba(253, 160, 133, 0.72));
+    }
+
+    .lantern-side-left {
+      animation: floatLanternSide 6.8s ease-in-out infinite;
+      animation-delay: -1.8s;
+      filter: drop-shadow(0 0 24px rgba(246, 211, 101, 0.55));
+    }
+
+    .lantern-side-right {
+      animation: floatLanternSide 7.4s ease-in-out infinite;
+      animation-delay: -3.2s;
+      filter: drop-shadow(0 0 26px rgba(253, 160, 133, 0.55));
+    }
+
+    @keyframes floatLanternMain {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-22px) rotate(1.8deg); }
+    }
+
+    @keyframes floatLanternSide {
+      0%, 100% { transform: translateY(8px) rotate(2deg); }
+      50% { transform: translateY(-16px) rotate(-2.2deg); }
+    }
+
+    .lantern-glow-pulse {
+      animation: lanternPulse 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes lanternPulse {
+      0% { opacity: 0.65; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.12); }
+    }
+
+    /* Rocket Fireworks subtle sway */
+    .rocket-bundle {
+      animation: rocketIdle 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 20px rgba(246, 211, 101, 0.3));
+    }
+
+    @keyframes rocketIdle {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-8px) rotate(1deg); }
+    }
+
+    /* Reveal Envelope Animation */
+    .answer-envelope {
+      transform: scale(0.84) translateY(24px) rotateX(14deg);
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      transform-origin: top center;
+    }
+
+    .answer-envelope.open {
+      transform: scale(1) translateY(0) rotateX(0deg);
+      opacity: 1;
+      max-height: 580px;
+    }
+
+    /* Champagne Toast Animation */
+    .glass-left {
+      transform-origin: bottom right;
+      animation: clinkLeft 3.4s ease-in-out infinite;
+    }
+
+    .glass-right {
+      transform-origin: bottom left;
+      animation: clinkRight 3.4s ease-in-out infinite;
+    }
+
+    @keyframes clinkLeft {
+      0%, 100% { transform: rotate(-7deg); }
+      45%, 55% { transform: rotate(2.5deg); }
+    }
+
+    @keyframes clinkRight {
+      0%, 100% { transform: rotate(7deg); }
+      45%, 55% { transform: rotate(-2.5deg); }
+    }
+
+    .clink-spark {
+      animation: clinkSpark 3.4s ease-in-out infinite;
+    }
+
+    @keyframes clinkSpark {
+      0%, 40%, 65%, 100% { opacity: 0; transform: scale(0.4); }
+      50% { opacity: 1; transform: scale(1.4); }
+    }
+
+    /* Polaroid Frame */
+    .polaroid {
+      background: #fff9f0;
+      color: #2b1d38;
+      padding: 12px 12px 26px 12px;
+      border-radius: 6px;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.55);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.06) !important;
+      z-index: 20;
+      box-shadow: 0 28px 60px rgba(246, 211, 101, 0.32);
+    }
+
+    /* Button shimmer & pulse */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 58%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { left: -100%; }
+      55%, 100% { left: 155%; }
+    }
+
+    .pulse-soft {
+      animation: pulseSoft 2.3s ease-in-out infinite;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(246, 211, 101, 0.5); }
+      50% { box-shadow: 0 0 0 16px rgba(246, 211, 101, 0); }
+    }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #0b0518; }
+    ::-webkit-scrollbar-thumb { background: rgba(246, 211, 101, 0.35); border-radius: 999px; }
+  </style>
+</head>
+<body class="relative min-h-screen antialiased selection:bg-amber-300/30 selection:text-amber-100">
+
+  <!-- Ambient Nebula Glows -->
+  <div class="nebula-orb w-80 h-80 bg-purple-700 top-[-60px] left-[-60px]"></div>
+  <div class="nebula-orb w-96 h-96 bg-rose-500/70 top-[38%] right-[-90px]" style="animation-delay: -5s;"></div>
+  <div class="nebula-orb w-80 h-80 bg-amber-500/50 bottom-[-40px] left-[12%]" style="animation-delay: -9s;"></div>
+
+  <!-- Full-Screen Canvases: Stars+Shooting Stars, Floating Bokeh+Rose Petals, Fireworks+Hearts -->
+  <canvas id="skyCanvas"></canvas>
+  <canvas id="ambientCanvas"></canvas>
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Main Story Container -->
+  <main class="relative z-10 w-full max-w-[480px] mx-auto px-5">
+
+    <!-- SECTION 1: OPENING HERO & MIDNIGHT COUNTDOWN -->
+    <section id="hero" class="min-h-[100svh] flex flex-col items-center justify-center text-center py-12">
+      <p class="text-[11px] sm:text-xs font-semibold tracking-[0.28em] uppercase text-amber-300/90 mb-4 reveal visible">
+        For <span id="displayHerNameSmall">You</span>, At Midnight
+      </p>
+
+      <h1 class="font-serif-display text-4xl sm:text-5xl font-bold leading-tight text-[#fff8ec] reveal visible">
+        Happy New Year,<br />
+        <span id="displayHerName" class="font-serif-italic font-bold text-gold-gradient text-5xl sm:text-6xl block mt-1">
+          Madammm🫶
+        </span>
+      </h1>
+
+      <p class="mt-5 text-sm sm:text-base text-purple-100/90 leading-relaxed max-w-xs sm:max-w-sm reveal visible">
+        You asked me if I love you... and I promised I'd tell you at <span class="text-amber-200 font-medium">12 o'clock</span>.
+      </p>
+
+      <!-- Short Lover Quote -->
+      <p class="mt-3 font-serif-italic text-sm sm:text-[15px] text-rose-200/90 max-w-xs leading-relaxed reveal visible">
+        “The best part of 2026 was finding you. The best part of 2027 is starting it with you.”
+      </p>
+
+      <!-- Live Countdown to 2027 -->
+      <div id="countdownBox" class="mt-7 glass-card rounded-2xl px-5 py-4 w-full max-w-xs reveal visible">
+        <p id="countdownLabel" class="text-[10px] tracking-[0.24em] uppercase text-amber-200/80 mb-2">
+          Counting down to 2027
+        </p>
+        <div id="countdownGrid" class="grid grid-cols-4 gap-2 text-center">
+          <div class="bg-white/5 rounded-xl py-2">
+            <div id="cdHours" class="text-xl sm:text-2xl font-bold text-amber-200">00</div>
+            <div class="text-[9px] uppercase tracking-wider text-purple-200/70">Hrs</div>
+          </div>
+          <div class="bg-white/5 rounded-xl py-2">
+            <div id="cdMins" class="text-xl sm:text-2xl font-bold text-amber-200">00</div>
+            <div class="text-[9px] uppercase tracking-wider text-purple-200/70">Min</div>
+          </div>
+          <div class="bg-white/5 rounded-xl py-2">
+            <div id="cdSecs" class="text-xl sm:text-2xl font-bold text-amber-200">00</div>
+            <div class="text-[9px] uppercase tracking-wider text-purple-200/70">Sec</div>
+          </div>
+          <div class="bg-white/5 rounded-xl py-2 flex flex-col items-center justify-center">
+            <div class="text-xl sm:text-2xl heartbeat">✨</div>
+            <div class="text-[9px] uppercase tracking-wider text-amber-200/90">2027</div>
+          </div>
+        </div>
+        <p id="midnightReachedMsg" class="hidden text-sm font-serif-italic text-amber-200 py-1">
+          It's midnight... Happy 2027! My answer is waiting below ✨
+        </p>
+      </div>
+
+      <button
+        onclick="scrollToSection('lantern'); launchBurst(window.innerWidth * 0.5, window.innerHeight * 0.4, 36, true);"
+        class="mt-8 btn-shimmer pulse-soft bg-gold-gradient text-[#1f1035] font-semibold text-sm sm:text-base px-8 py-3.5 rounded-full shadow-lg shadow-amber-500/25 transition hover:scale-105 active:scale-95"
+      >
+        Open my answer <span class="heartbeat">✨</span>
+      </button>
+
+      <div class="mt-9 text-purple-200/55 text-[11px] flex flex-col items-center gap-1 animate-bounce">
+        <span>tap anywhere for sparks</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MULTIPLE SKY LANTERNS & QUOTE -->
+    <section id="lantern" class="min-h-[85svh] flex flex-col items-center justify-center text-center py-16">
+      <div class="reveal relative flex flex-col items-center w-full">
+        <!-- Soft radial aura behind lanterns -->
+        <div class="lantern-glow-pulse absolute w-64 h-64 rounded-full bg-amber-400/25 blur-3xl top-4"></div>
+
+        <!-- Lantern Trio -->
+        <div class="relative flex items-center justify-center w-full h-64">
+          <!-- Left smaller lantern -->
+          <svg class="lantern-side-left w-20 h-28 sm:w-24 sm:h-32 -mr-4 mt-14 opacity-85" viewBox="0 0 200 260" fill="none">
+            <path d="M56 36 C42 36 28 70 30 120 C32 162 50 198 62 212 L138 212 C150 198 168 162 170 120 C172 70 158 36 144 36 Z" fill="url(#lanternBody)" />
+            <ellipse cx="100" cy="36" rx="44" ry="8" fill="#c95b45" />
+            <path d="M100 132 C100 132 78 117 78 100 C78 90 86 85 94 89 C97 91 99 94 100 96 C101 94 103 91 106 89 C114 85 122 90 122 100 C122 117 100 132 100 132 Z" fill="#fff3e0" fill-opacity="0.8" />
+            <ellipse cx="100" cy="212" rx="38" ry="7" fill="#5c2832" />
+            <path d="M100 202 C96 193 98 185 100 180 C102 185 104 193 100 202 Z" fill="#fff7b8" />
+          </svg>
+
+          <!-- Main center lantern -->
+          <svg class="lantern-main w-44 h-56 sm:w-48 sm:h-60 relative z-10" viewBox="0 0 200 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="lanternBody" cx="50%" cy="62%" r="60%">
+                <stop offset="0%" stop-color="#fff6cc" />
+                <stop offset="45%" stop-color="#f9b653" />
+                <stop offset="85%" stop-color="#e36d4b" />
+                <stop offset="100%" stop-color="#b63e4a" />
+              </radialGradient>
+              <linearGradient id="lanternRim" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#5c2832" />
+                <stop offset="50%" stop-color="#a8553d" />
+                <stop offset="100%" stop-color="#5c2832" />
+              </linearGradient>
+            </defs>
+            <path d="M56 36 C42 36 28 70 30 120 C32 162 50 198 62 212 L138 212 C150 198 168 162 170 120 C172 70 158 36 144 36 Z" fill="url(#lanternBody)" stroke="rgba(255,235,175,0.55)" stroke-width="1.5" />
+            <ellipse cx="100" cy="36" rx="44" ry="8" fill="#c95b45" stroke="rgba(255,232,168,0.45)" />
+            <path d="M100 44 C98 100 98 160 100 212" stroke="rgba(255,244,200,0.3)" stroke-width="1.5" />
+            <path d="M72 42 C60 100 62 160 76 212" stroke="rgba(255,244,200,0.22)" stroke-width="1.2" />
+            <path d="M128 42 C140 100 138 160 124 212" stroke="rgba(255,244,200,0.22)" stroke-width="1.2" />
+            <path d="M100 138 C100 138 73 119 73 98 C73 86 83 79 92 84 C96 86 99 90 100 93 C101 90 104 86 108 84 C117 79 127 86 127 98 C127 119 100 138 100 138 Z" fill="#fff3e0" fill-opacity="0.92" />
+            <ellipse cx="100" cy="212" rx="38" ry="7" fill="url(#lanternRim)" />
+            <path d="M100 202 C95 192 97 183 100 178 C103 183 105 192 100 202 Z" fill="#fff7b8" />
+            <circle cx="100" cy="196" r="15" fill="#ffe17d" fill-opacity="0.4" />
+            <circle cx="24" cy="95" r="2.2" fill="#ffe89e" />
+            <circle cx="178" cy="145" r="2.5" fill="#fda085" />
+          </svg>
+
+          <!-- Right smaller lantern -->
+          <svg class="lantern-side-right w-20 h-28 sm:w-24 sm:h-32 -ml-4 mb-10 opacity-90" viewBox="0 0 200 260" fill="none">
+            <path d="M56 36 C42 36 28 70 30 120 C32 162 50 198 62 212 L138 212 C150 198 168 162 170 120 C172 70 158 36 144 36 Z" fill="url(#lanternBody)" />
+            <ellipse cx="100" cy="36" rx="44" ry="8" fill="#c95b45" />
+            <path d="M100 132 C100 132 78 117 78 100 C78 90 86 85 94 89 C97 91 99 94 100 96 C101 94 103 91 106 89 C114 85 122 90 122 100 C122 117 100 132 100 132 Z" fill="#fff3e0" fill-opacity="0.82" />
+            <ellipse cx="100" cy="212" rx="38" ry="7" fill="#5c2832" />
+            <path d="M100 202 C96 193 98 185 100 180 C102 185 104 193 100 202 Z" fill="#fff7b8" />
+          </svg>
+        </div>
+
+        <p class="mt-6 font-serif-italic text-xl sm:text-2xl text-amber-100 max-w-sm leading-relaxed">
+          “Out of all the beautiful things that happened to me this year, meeting you will always be my favourite.”
+        </p>
+        <p class="mt-3 text-xs tracking-[0.22em] uppercase text-purple-200/65">
+          Watch where they lead...
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 3: THE NOTE -->
+    <section id="note" class="min-h-[85svh] flex flex-col items-center justify-center py-16">
+      <div class="reveal w-full">
+        <p class="text-[11px] tracking-[0.26em] uppercase text-amber-300/90 text-center mb-3">
+          Before the fireworks
+        </p>
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-center text-[#fff8ec] mb-7">
+          A note for <span class="font-serif-italic text-gold-gradient">you</span>
+        </h2>
+
+        <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-28 h-28 bg-amber-300/12 rounded-full blur-2xl"></div>
+          <p id="displayNote" class="text-[15px] sm:text-base text-purple-50/95 leading-[1.85] font-light">
+            We only started talking in the last week of December, yet somehow in just a few days you've become someone I never want to lose. You call me "cutie", even though you're the truly cute one. When you asked me if I love you, my heart wanted to say yes right away—so here I am at midnight, ready to start 2027 with you.
+          </p>
+          <div class="mt-6 flex items-center justify-between border-t border-amber-200/15 pt-4">
+            <span class="text-xs text-purple-200/60">Dec 31, 2026 • 11:59 PM</span>
+            <span class="font-serif-italic text-xl text-amber-200">
+              — <span id="displayMyName">Yours</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-8 text-center">
+          <button
+            onclick="scrollToSection('wishes'); launchBurst(window.innerWidth * 0.5, window.innerHeight * 0.3, 55, true);"
+            class="btn-shimmer bg-gold-gradient text-[#1f1035] font-semibold text-sm sm:text-base px-8 py-3.5 rounded-full shadow-lg shadow-amber-500/20 transition hover:scale-105 active:scale-95"
+          >
+            Read my wishes →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ROCKET FIREWORKS & WISHES -->
+    <section id="wishes" class="min-h-[85svh] flex flex-col items-center justify-center py-16">
+      <div class="reveal w-full text-center">
+        <p class="text-[11px] tracking-[0.26em] uppercase text-amber-300/90 mb-2">
+          Sent up with the fireworks
+        </p>
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-[#fff8ec]">
+          My wishes for <span class="font-serif-italic text-gold-gradient">us</span>
+        </h2>
+        <p class="mt-2 font-serif-italic text-sm sm:text-base text-rose-200/90 mb-6">
+          “365 new days, 365 new reasons to fall for you.”
+        </p>
+
+        <!-- Illustrated Rocket Fireworks Tied with Gold Bow -->
+        <div class="flex justify-center mb-6">
+          <svg class="rocket-bundle w-36 h-36" viewBox="0 0 180 180" fill="none">
+            <!-- Left Purple Rocket -->
+            <g transform="rotate(-14 60 120)">
+              <rect x="46" y="55" width="26" height="62" rx="4" fill="#5e2d8c" stroke="#f6d365" stroke-width="1.5"/>
+              <polygon points="46,55 59,28 72,55" fill="#f6d365"/>
+              <circle cx="59" cy="76" r="2.5" fill="#fff8ec"/>
+              <circle cx="53" cy="96" r="2" fill="#f6d365"/>
+              <rect x="57" y="117" width="4" height="44" fill="#d9a05b"/>
+            </g>
+            <!-- Right Gold-Stripe Rocket -->
+            <g transform="rotate(14 120 120)">
+              <rect x="108" y="55" width="26" height="62" rx="4" fill="#7c2855" stroke="#fda085" stroke-width="1.5"/>
+              <polygon points="108,55 121,28 134,55" fill="#fda085"/>
+              <path d="M108 75 L134 65 M108 92 L134 82 M108 109 L134 99" stroke="#f6d365" stroke-width="2.5"/>
+              <rect x="119" y="117" width="4" height="44" fill="#d9a05b"/>
+            </g>
+            <!-- Center Rose Rocket -->
+            <g>
+              <rect x="76" y="42" width="28" height="72" rx="4" fill="#b83b64" stroke="#fff3c7" stroke-width="1.5"/>
+              <polygon points="76,42 90,14 104,42" fill="#f6d365"/>
+              <circle cx="90" cy="70" r="3.5" fill="#fff8ec"/>
+              <path d="M84 86 L96 86 M90 80 L90 92" stroke="#f6d365" stroke-width="2"/>
+              <rect x="88" y="114" width="4" height="50" fill="#e6b86a"/>
+            </g>
+            <!-- Gold Bow -->
+            <path d="M90 144 C76 130 62 138 72 150 C78 156 86 150 90 144 Z" fill="#f6d365"/>
+            <path d="M90 144 C104 130 118 138 108 150 C102 156 94 150 90 144 Z" fill="#f6d365"/>
+            <circle cx="90" cy="144" r="5" fill="#fff3c7"/>
+          </svg>
+        </div>
+
+        <div class="space-y-3.5 text-left">
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-start gap-4 transition hover:border-amber-300/50">
+            <div class="w-10 h-10 shrink-0 rounded-full bg-amber-300/15 border border-amber-300/30 flex items-center justify-center text-lg">✨</div>
+            <div>
+              <h3 class="font-serif-italic text-lg text-amber-100">Peace & endless smiles</h3>
+              <p class="text-xs sm:text-sm text-purple-100/70 mt-1">May 2027 be as gentle, joyful, and bright as your laugh.</p>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-start gap-4 transition hover:border-amber-300/50">
+            <div class="w-10 h-10 shrink-0 rounded-full bg-rose-300/15 border border-rose-300/30 flex items-center justify-center text-lg">🌸</div>
+            <div>
+              <h3 class="font-serif-italic text-lg text-amber-100">Every dream you chase</h3>
+              <p class="text-xs sm:text-sm text-purple-100/70 mt-1">I'll be right there cheering the loudest for every win.</p>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-start gap-4 transition hover:border-amber-300/50">
+            <div class="w-10 h-10 shrink-0 rounded-full bg-purple-300/15 border border-amber-200/30 flex items-center justify-center text-lg">🤝</div>
+            <div>
+              <h3 class="font-serif-italic text-lg text-amber-100">One heart, one faith, no fear</h3>
+              <p class="text-xs sm:text-sm text-purple-100/70 mt-1">I know you worry about us being from different castes—but we're both Hindu, we share the same roots, prayers, and values. To me, there's no difference at all. I'll stand by you and always take care of you.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: THE MIDNIGHT REVEAL (CONFETTI & HEART POPPER) -->
+    <section id="reveal-answer" class="min-h-[90svh] flex flex-col items-center justify-center text-center py-16">
+      <div class="reveal w-full flex flex-col items-center">
+        <p class="text-[11px] tracking-[0.26em] uppercase text-rose-300/90 mb-2">
+          The 12 o'clock moment
+        </p>
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-[#fff8ec]">
+          My answer for <span class="font-serif-italic text-gold-gradient">2027</span>
+        </h2>
+
+        <p class="mt-3 text-sm text-purple-100/75 max-w-xs">
+          When you're ready, tap below to pop open what I promised to tell you.
+        </p>
+
+        <button
+          id="popAnswerBtn"
+          class="mt-7 btn-shimmer pulse-soft bg-gradient-to-r from-[#f6d365] via-[#fda085] to-[#e8b4bc] text-[#1d0e33] font-bold text-base px-8 py-4 rounded-full shadow-xl shadow-rose-400/25 transition hover:scale-105 active:scale-95"
+        >
+          Tap to pop my answer 🎉
+        </button>
+
+        <!-- Revealed Cream & Gold Envelope Card -->
+        <div id="answerEnvelope" class="answer-envelope w-full mt-8">
+          <div class="rounded-3xl bg-[#fff8ec] text-[#2a163d] p-7 sm:p-9 shadow-2xl border-2 border-amber-300/80 relative overflow-hidden">
+            <div class="w-12 h-12 mx-auto -mt-2 mb-4 rounded-full bg-gradient-to-br from-rose-400 to-amber-300 flex items-center justify-center shadow-md text-white text-xl heartbeat">
+              ❤️
+            </div>
+
+            <p class="text-[10px] font-bold tracking-[0.28em] uppercase text-rose-500 mb-2">
+              To <span id="displayHerNameEnvelope">You</span>, with all my heart
+            </p>
+
+            <h3 class="font-serif-display text-2xl sm:text-3xl font-bold leading-snug text-[#221036]">
+              YES, <span class="font-serif-italic text-rose-600">I love you sooooooo muchhhhhhh.</span>
+            </h3>
+
+            <p class="mt-4 text-sm sm:text-[15px] text-[#4a3260] leading-relaxed font-medium">
+              I promise to always take care of you. i really dont wanna loose you 😭😭
+            </p>
+
+            <div class="mt-6 pt-4 border-t border-amber-200/70 font-serif-italic text-lg text-[#7c3f58]">
+              Always yours, <span id="displayMyNameEnvelope">Me</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: NEW YEAR TOAST & POLAROIDS -->
+    <section id="toast" class="min-h-[95svh] flex flex-col items-center justify-center text-center py-16">
+      <div class="reveal flex flex-col items-center w-full">
+        <!-- Animated Champagne Glasses SVG -->
+        <div class="relative w-52 h-40 flex items-center justify-center">
+          <div class="clink-spark absolute top-2 left-1/2 -translate-x-1/2 text-2xl">✨</div>
+          <svg class="glass-left w-24 h-36" viewBox="0 0 100 160" fill="none">
+            <path d="M26 16 L74 16 L66 78 C64 90 57 96 50 96 C43 96 36 90 34 78 Z" fill="rgba(255,248,236,0.12)" stroke="#f6d365" stroke-width="2" />
+            <path d="M31 48 L69 48 L65 78 C63 87 57 93 50 93 C43 93 37 87 35 78 Z" fill="rgba(246,211,101,0.58)" />
+            <line x1="50" y1="96" x2="50" y2="144" stroke="#f6d365" stroke-width="2.5" />
+            <ellipse cx="50" cy="146" rx="20" ry="5" fill="#f6d365" fill-opacity="0.7" />
+            <circle cx="44" cy="64" r="2" fill="#fff8ec" />
+            <circle cx="56" cy="56" r="1.5" fill="#fff8ec" />
+          </svg>
+          <svg class="glass-right w-24 h-36 -ml-4" viewBox="0 0 100 160" fill="none">
+            <path d="M26 16 L74 16 L66 78 C64 90 57 96 50 96 C43 96 36 90 34 78 Z" fill="rgba(255,248,236,0.12)" stroke="#fda085" stroke-width="2" />
+            <path d="M31 48 L69 48 L65 78 C63 87 57 93 50 93 C43 93 37 87 35 78 Z" fill="rgba(253,160,133,0.55)" />
+            <line x1="50" y1="96" x2="50" y2="144" stroke="#fda085" stroke-width="2.5" />
+            <ellipse cx="50" cy="146" rx="20" ry="5" fill="#fda085" fill-opacity="0.7" />
+            <circle cx="46" cy="60" r="2" fill="#fff8ec" />
+            <circle cx="57" cy="70" r="1.5" fill="#fff8ec" />
+          </svg>
+        </div>
+
+        <h2 class="mt-2 font-serif-italic text-2xl sm:text-3xl text-[#fff8ec]">
+          “ i like youuuu soooooo muchhhhhh <span class="text-gold-gradient"> cannot explain how i feel.</span>”
+        </h2>
+
+        <p class="mt-10 text-[11px] tracking-[0.26em] uppercase text-amber-300/90 mb-6">
+          What I'm Manifesting in 2027
+        </p>
+
+        <!-- Polaroid Grid (8 Photos) -->
+        <div class="grid grid-cols-2 sm:grid-cols-2 gap-4 w-full items-center justify-items-center">
+          <div class="polaroid w-full max-w-[175px]" style="transform: rotate(-4deg);">
+            <div class="aspect-square w-full rounded-sm overflow-hidden bg-gradient-to-br from-[#2d184d] via-[#6e355b] to-[#f4a282] flex flex-col items-center justify-center p-2 text-center relative">
+              <img id="photoImg1" src="photo1.jpeg" alt="Photo 1" class="w-full h-full object-cover absolute inset-0" onerror="this.classList.add('hidden')" />
+              <div id="photoFallback1" class="flex flex-col items-center justify-center">
+                <span class="text-2xl mb-1">🥂</span>
+                <span class="text-[9px] uppercase tracking-widest text-amber-100/90">Last week of Dec</span>
+              </div>
+            </div>
+            <p class="font-serif-italic text-xs sm:text-sm mt-2 text-[#2d184d]">fell for your eyes🙈</p>
+          </div>
+
+          <div class="polaroid w-full max-w-[175px] z-10" style="transform: rotate(3deg);">
+            <div class="aspect-square w-full rounded-sm overflow-hidden bg-gradient-to-br from-[#401840] via-[#b8536a] to-[#f6d365] flex flex-col items-center justify-center p-2 text-center relative">
+              <img id="photoImg2" src="photo2.jpeg" alt="Photo 2" class="w-full h-full object-cover absolute inset-0" onerror="this.classList.add('hidden')" />
+              <div id="photoFallback2" class="flex flex-col items-center justify-center">
+                <span class="text-2xl mb-1">😊</span>
+                <span class="text-[9px] uppercase tracking-widest text-amber-50/90">My "Cutie"</span>
+              </div>
+            </div>
+            <p class="font-serif-italic text-xs sm:text-sm mt-2 text-[#2d184d]">Actually the cutest</p>
+          </div>
+
+          <div class="polaroid w-full max-w-[175px]" style="transform: rotate(2.5deg);">
+            <div class="aspect-square w-full rounded-sm overflow-hidden bg-gradient-to-br from-[#20163d] via-[#7c4d7a] to-[#e8b4bc] flex flex-col items-center justify-center p-2 text-center relative">
+              <img id="photoImg3" src="photo3.jpeg" alt="Photo 3" class="w-full h-full object-cover absolute inset-0" onerror="this.classList.add('hidden')" />
+              <div id="photoFallback3" class="flex flex-col items-center justify-center">
+                <span class="text-2xl mb-1">✨</span>
+                <span class="text-[9px] uppercase tracking-widest text-amber-100/90">That Smile</span>
+              </div>
+            </div>
+            <p class="font-serif-italic text-xs sm:text-sm mt-2 text-[#2d184d]">My favorite sight</p>
+          </div>
+
+          <div class="polaroid w-full max-w-[175px]" style="transform: rotate(-3.5deg);">
+            <div class="aspect-square w-full rounded-sm overflow-hidden bg-gradient-to-br from-[#3b1c4a] via-[#a34866] to-[#f6d365] flex flex-col items-center justify-center p-2 text-center relative">
+              <img id="photoImg4" src="photo4.jpeg" alt="Photo 4" class="w-full h-full object-cover absolute inset-0" onerror="this.classList.add('hidden')" />
+              <div id="photoFallback4" class="flex flex-col items-center justify-center">
+                <span class="text-2xl mb-1">🌸</span>
+                <span class="text-[9px] uppercase tracking-widest text-amber-100/90">Pure Magic</span>
+              </div>
+            </div>
+            <p class="font-serif-italic text-xs sm:text-sm mt-2 text-[#2d184d]">So effortless</p>
+          </div>
+
+          <div class="polaroid w-full max-w-[175px]" style="transform: rotate(-2.5deg);">
+            <div class="aspect-square w-full rounded-sm overflow-hidden bg-gradient-to-br from-[#1f133b] via-[#5c3d7a] to-[#fda085] flex flex-col items-center justify-center p-2 text-center relative">
+              <img id="photoImg5" src="photo5.jpg" alt="Photo 5" class="w-full h-full object-cover absolute inset-0" onerror="tryNextExt(this, 'photo5')" />
+              <div id="photoFallback5" class="flex flex-col items-center justify-center">
+                <span class="text-2xl mb-1">🌙</span>
+                <span class="text-[9px] uppercase tracking-widest text-amber-100/90">Late Talks</span>
+              </div>
+            </div>
+            <p class="font-serif-italic text-xs sm:text-sm mt-2 text-[#2d184d]">Always in my mind</p>
+          </div>
+
+          <div class="polaroid w-full max-w-[175px]" style="transform: rotate(3.5deg);">
+            <div class="aspect-square w-full rounded-sm overflow-hidden bg-gradient-to-br from-[#471c45] via-[#c25b78] to-[#f9d79b] flex flex-col items-center justify-center p-2 text-center relative">
+              <img id="photoImg6" src="photo6.jpg" alt="Photo 6" class="w-full h-full object-cover absolute inset-0" onerror="tryNextExt(this, 'photo6')" />
+              <div id="photoFallback6" class="flex flex-col items-center justify-center">
+                <span class="text-2xl mb-1">💫</span>
+                <span class="text-[9px] uppercase tracking-widest text-amber-100/90">Same Heart</span>
+              </div>
+            </div>
+            <p class="font-serif-italic text-xs sm:text-sm mt-2 text-[#2d184d]">🫶🎀💞❤️</p>
+          </div>
+
+          <div class="polaroid w-full max-w-[175px]" style="transform: rotate(2deg);">
+            <div class="aspect-square w-full rounded-sm overflow-hidden bg-gradient-to-br from-[#2a1547] via-[#8c4373] to-[#f4a282] flex flex-col items-center justify-center p-2 text-center relative">
+              <img id="photoImg7" src="photo7.jpg" alt="Photo 7" class="w-full h-full object-cover absolute inset-0" onerror="tryNextExt(this, 'photo7')" />
+              <div id="photoFallback7" class="flex flex-col items-center justify-center">
+                <span class="text-2xl mb-1">🫶</span>
+                <span class="text-[9px] uppercase tracking-widest text-amber-100/90">Safe With Me</span>
+              </div>
+            </div>
+            <p class="font-serif-italic text-xs sm:text-sm mt-2 text-[#2d184d]">gubbiii🎀</p>
+          </div>
+
+          <div class="polaroid w-full max-w-[175px]" style="transform: rotate(-3deg);">
+            <div class="aspect-square w-full rounded-sm overflow-hidden bg-gradient-to-br from-[#351842] via-[#b84f6e] to-[#f6d365] flex flex-col items-center justify-center p-2 text-center relative">
+              <img id="photoImg8" src="photo8.jpg" alt="Photo 8" class="w-full h-full object-cover absolute inset-0" onerror="tryNextExt(this, 'photo8')" />
+              <div id="photoFallback8" class="flex flex-col items-center justify-center">
+                <span class="text-2xl mb-1">❤️</span>
+                <span class="text-[9px] uppercase tracking-widest text-amber-100/90">2027 & Beyond</span>
+              </div>
+            </div>
+            <p class="font-serif-italic text-xs sm:text-sm mt-2 text-[#2d184d]">subbii❤️</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: GRAND FINALE & RESPONSE BUTTONS -->
+    <section id="finale" class="min-h-[80svh] flex flex-col items-center justify-center text-center py-16">
+      <div class="reveal w-full">
+        <p class="text-[11px] tracking-[0.26em] uppercase text-amber-300/90 mb-3">
+          Here's to our beginning
+        </p>
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-[#fff8ec] leading-snug">
+          Every wish, every dream...<br />
+          <span class="font-serif-italic text-gold-gradient">leads back to you.</span>
+        </h2>
+        <p class="mt-4 text-sm sm:text-base text-purple-100/85 max-w-xs mx-auto leading-relaxed">
+          So, will you start 2027 with me?
+        </p>
+
+        <div class="mt-8 flex flex-col items-center justify-center gap-4 relative min-h-[120px]">
+          <button
+            id="yesBtn"
+            class="w-full sm:w-auto btn-shimmer pulse-soft bg-gold-gradient text-[#1f1035] font-bold text-sm sm:text-base px-8 py-3.5 rounded-full shadow-lg shadow-amber-500/25 transition hover:scale-105 active:scale-95 z-10"
+          >
+            Yes, always! ❤️
+          </button>
+          <button
+            id="noParentsBtn"
+            class="w-auto glass-card text-amber-100/90 font-medium text-xs sm:text-sm px-6 py-3 rounded-full transition-transform duration-200 ease-out hover:bg-white/10 select-none"
+          >
+            Sorry, my parents will not accept
+          </button>
+        </div>
+
+        <div id="replyMessage" class="hidden mt-8 glass-card rounded-2xl p-6 text-center border border-amber-300/40">
+          <div id="replyEmoji" class="text-4xl mb-2">🥰</div>
+          <p id="replyText" class="font-serif-italic text-lg text-amber-100"></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Customize Modal -->
+  <div id="customizeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-3xl w-full max-w-sm p-6 border border-amber-300/40 relative max-h-[90vh] overflow-y-auto">
+      <button id="closeModalBtn" class="absolute top-4 right-4 text-purple-200/70 hover:text-white text-xl leading-none">&times;</button>
+      <h3 class="font-serif-display text-xl font-bold text-amber-200 mb-1">Personalize Card</h3>
+      <p class="text-xs text-purple-100/70 mb-5">Update names, note, and add her 8 photos before sharing.</p>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-amber-200/80 mb-1">Her Name / Nickname</label>
+          <input id="inputHerName" type="text" placeholder="e.g., My Love" class="w-full rounded-xl bg-white/10 border border-white/20 px-3.5 py-2.5 text-sm text-white placeholder-purple-200/40 focus:outline-none focus:border-amber-300" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-amber-200/80 mb-1">Your Name</label>
+          <input id="inputMyName" type="text" placeholder="e.g., Yours" class="w-full rounded-xl bg-white/10 border border-white/20 px-3.5 py-2.5 text-sm text-white placeholder-purple-200/40 focus:outline-none focus:border-amber-300" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-amber-200/80 mb-1">Personal Note</label>
+          <textarea id="inputNote" rows="4" class="w-full rounded-xl bg-white/10 border border-white/20 px-3.5 py-2.5 text-sm text-white placeholder-purple-200/40 focus:outline-none focus:border-amber-300"></textarea>
+        </div>
+
+        <div class="pt-2 border-t border-amber-200/15 space-y-2.5">
+          <label class="block text-xs uppercase tracking-wider text-amber-200/80">Her 8 Polaroid Photos (Upload from device)</label>
+          <div class="flex items-center justify-between gap-2 text-xs text-purple-100/80">
+            <span>Photo 1:</span>
+            <input id="filePhoto1" type="file" accept="image/*" class="text-[11px] w-48 file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border-0 file:bg-amber-300/20 file:text-amber-100 hover:file:bg-amber-300/30" />
+          </div>
+          <div class="flex items-center justify-between gap-2 text-xs text-purple-100/80">
+            <span>Photo 2:</span>
+            <input id="filePhoto2" type="file" accept="image/*" class="text-[11px] w-48 file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border-0 file:bg-amber-300/20 file:text-amber-100 hover:file:bg-amber-300/30" />
+          </div>
+          <div class="flex items-center justify-between gap-2 text-xs text-purple-100/80">
+            <span>Photo 3:</span>
+            <input id="filePhoto3" type="file" accept="image/*" class="text-[11px] w-48 file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border-0 file:bg-amber-300/20 file:text-amber-100 hover:file:bg-amber-300/30" />
+          </div>
+          <div class="flex items-center justify-between gap-2 text-xs text-purple-100/80">
+            <span>Photo 4:</span>
+            <input id="filePhoto4" type="file" accept="image/*" class="text-[11px] w-48 file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border-0 file:bg-amber-300/20 file:text-amber-100 hover:file:bg-amber-300/30" />
+          </div>
+          <div class="flex items-center justify-between gap-2 text-xs text-purple-100/80">
+            <span>Photo 5:</span>
+            <input id="filePhoto5" type="file" accept="image/*" class="text-[11px] w-48 file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border-0 file:bg-amber-300/20 file:text-amber-100 hover:file:bg-amber-300/30" />
+          </div>
+          <div class="flex items-center justify-between gap-2 text-xs text-purple-100/80">
+            <span>Photo 6:</span>
+            <input id="filePhoto6" type="file" accept="image/*" class="text-[11px] w-48 file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border-0 file:bg-amber-300/20 file:text-amber-100 hover:file:bg-amber-300/30" />
+          </div>
+          <div class="flex items-center justify-between gap-2 text-xs text-purple-100/80">
+            <span>Photo 7:</span>
+            <input id="filePhoto7" type="file" accept="image/*" class="text-[11px] w-48 file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border-0 file:bg-amber-300/20 file:text-amber-100 hover:file:bg-amber-300/30" />
+          </div>
+          <div class="flex items-center justify-between gap-2 text-xs text-purple-100/80">
+            <span>Photo 8:</span>
+            <input id="filePhoto8" type="file" accept="image/*" class="text-[11px] w-48 file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border-0 file:bg-amber-300/20 file:text-amber-100 hover:file:bg-amber-300/30" />
+          </div>
+        </div>
+        <p class="mt-4 text-[11px] text-purple-200/55">
+          Tap the <span class="text-amber-200">Customize</span> button in the top-right to add her 3 photos ✨
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 7: GRAND FINALE & RESPONSE BUTTONS -->
+    <section id="finale" class="min-h-[80svh] flex flex-col items-center justify-center text-center py-16">
+      <div class="reveal w-full">
+        <p class="text-[11px] tracking-[0.26em] uppercase text-amber-300/90 mb-3">
+          forever be my madammmmm💞
+        </p>
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-[#fff8ec] leading-snug">
+          Every wish, every dream...<br />
+          <span class="font-serif-italic text-gold-gradient">leads back to you.</span>
+        </h2>
+        <p class="mt-4 text-sm sm:text-base text-purple-100/85 max-w-xs mx-auto leading-relaxed">
+          So, will you start 2027 with me?
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button
+            id="yesBtn"
+            class="w-full sm:w-auto btn-shimmer pulse-soft bg-gold-gradient text-[#1f1035] font-bold text-sm sm:text-base px-8 py-3.5 rounded-full shadow-lg shadow-amber-500/25 transition hover:scale-105 active:scale-95"
+          >
+            Yes, always! ❤️
+          </button>
+          <button
+            id="personBtn"
+            class="w-full sm:w-auto glass-card text-amber-100 font-medium text-sm sm:text-base px-7 py-3.5 rounded-full transition hover:bg-white/10 active:scale-95"
+          >
+            Tell me in person 😉
+          </button>
+        </div>
+
+        <div id="replyMessage" class="hidden mt-8 glass-card rounded-2xl p-6 text-center border border-amber-300/40">
+          <div id="replyEmoji" class="text-4xl mb-2">🥰</div>
+          <p id="replyText" class="font-serif-italic text-lg text-amber-100"></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /***********************************************************
+     * 1. EASY CONFIG (Edit default names & note here!)
+     ***********************************************************/
+    function tryNextExt(img, baseName) {
+      const exts = [".jpeg", ".jpg.jpg", ".jpg.jpeg", ".png", ".JPG", ".JPEG"];
+      const step = parseInt(img.dataset.extStep || "0", 10);
+      if (step < exts.length) {
+        img.dataset.extStep = step + 1;
+        img.src = baseName + exts[step];
+      } else {
+        img.classList.add("hidden");
+      }
+    }
+
+    const CONFIG = {
+      herName: "Madammm jiii🎀",
+      myName: "Yours",
+      note: "We only started talking in the last week of December, yet somehow in just a few days you've become someone I never want to lose. You call me \"cutie\", even though you're the truly cute one. When you asked me if I love you, my heart wanted to say yes right away—so here I am at midnight, ready to start 2027 with you."
+    };
+
+    function applyConfig() {
+      document.getElementById("displayHerName").textContent = CONFIG.herName;
+      document.getElementById("displayHerNameSmall").textContent = CONFIG.herName === "Madammm jiii🎀" ? "You" : CONFIG.herName;
+      document.getElementById("displayHerNameEnvelope").textContent = CONFIG.herName;
+      document.getElementById("displayMyName").textContent = CONFIG.myName;
+      document.getElementById("displayMyNameEnvelope").textContent = CONFIG.myName;
+      document.getElementById("displayNote").textContent = CONFIG.note;
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    /***********************************************************
+     * 2. LIVE COUNTDOWN TO JAN 1, 2027 00:00:00
+     ***********************************************************/
+    function updateCountdown() {
+      const target = new Date("2027-01-01T00:00:00").getTime();
+      const now = Date.now();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdownGrid").classList.add("hidden");
+        document.getElementById("countdownLabel").classList.add("hidden");
+        document.getElementById("midnightReachedMsg").classList.remove("hidden");
+        return;
+      }
+
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(secs).padStart(2, "0");
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    /***********************************************************
+     * 3. STARRY SKY + SHOOTING STARS CANVAS
+     ***********************************************************/
+    const skyCanvas = document.getElementById("skyCanvas");
+    const skyCtx = skyCanvas.getContext("2d");
+    const ambientCanvas = document.getElementById("ambientCanvas");
+    const ambientCtx = ambientCanvas.getContext("2d");
+    const fxCanvas = document.getElementById("fxCanvas");
+    const fxCtx = fxCanvas.getContext("2d");
+
+    let stars = [];
+    let shootingStars = [];
+    let bokehParticles = [];
+
+    function resizeCanvases() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      skyCanvas.width = ambientCanvas.width = fxCanvas.width = w;
+      skyCanvas.height = ambientCanvas.height = fxCanvas.height = h;
+      initStars();
+      initBokeh();
+    }
+
+    function initStars() {
+      const count = Math.min(150, Math.floor((skyCanvas.width * skyCanvas.height) / 5800));
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * skyCanvas.width,
+        y: Math.random() * skyCanvas.height,
+        r: Math.random() * 1.8 + 0.35,
+        alpha: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.02 + 0.006,
+        hue: Math.random() > 0.65 ? "#ffe8a3" : Math.random() > 0.45 ? "#ffd4e0" : "#ffffff"
+      }));
+    }
+
+    function spawnShootingStar() {
+      shootingStars.push({
+        x: Math.random() * skyCanvas.width * 0.85,
+        y: Math.random() * skyCanvas.height * 0.35,
+        len: Math.random() * 95 + 65,
+        vx: Math.random() * 6 + 7,
+        vy: Math.random() * 3.5 + 3,
+        alpha: 1
+      });
+    }
+
+    function drawSky() {
+      skyCtx.clearRect(0, 0, skyCanvas.width, skyCanvas.height);
+
+      // Twinkling stars
+      for (const s of stars) {
+        s.alpha += s.speed;
+        const opacity = (Math.sin(s.alpha) + 1) / 2 * 0.85 + 0.15;
+        skyCtx.beginPath();
+        skyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        skyCtx.fillStyle = s.hue;
+        skyCtx.globalAlpha = opacity;
+        skyCtx.fill();
+      }
+
+      // Shooting stars
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const st = shootingStars[i];
+        st.x += st.vx;
+        st.y += st.vy;
+        st.alpha -= 0.018;
+
+        if (st.alpha <= 0) {
+          shootingStars.splice(i, 1);
+          continue;
+        }
+
+        const grad = skyCtx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.48);
+        grad.addColorStop(0, `rgba(255, 248, 220, ${st.alpha})`);
+        grad.addColorStop(1, "rgba(255, 248, 220, 0)");
+
+        skyCtx.strokeStyle = grad;
+        skyCtx.lineWidth = 2;
+        skyCtx.globalAlpha = 1;
+        skyCtx.beginPath();
+        skyCtx.moveTo(st.x, st.y);
+        skyCtx.lineTo(st.x - st.len, st.y - st.len * 0.48);
+        skyCtx.stroke();
+      }
+
+      skyCtx.globalAlpha = 1;
+      requestAnimationFrame(drawSky);
+    }
+
+    // Trigger occasional shooting stars
+    setInterval(() => {
+      if (Math.random() > 0.35) spawnShootingStar();
+    }, 3800);
+
+    /***********************************************************
+     * 4. FLOATING GOLDEN BOKEH & ROSE PETALS
+     ***********************************************************/
+    function initBokeh() {
+      const count = 28;
+      bokehParticles = Array.from({ length: count }, () => ({
+        x: Math.random() * ambientCanvas.width,
+        y: Math.random() * ambientCanvas.height,
+        r: Math.random() * 4.5 + 1.8,
+        vy: Math.random() * 0.55 + 0.25,
+        vx: (Math.random() - 0.5) * 0.35,
+        isPetal: Math.random() > 0.58,
+        angle: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.025,
+        alpha: Math.random() * 0.45 + 0.2
+      }));
+    }
+
+    function drawAmbient() {
+      ambientCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+
+      for (const p of bokehParticles) {
+        p.y -= p.vy;
+        p.x += Math.sin(p.angle) * 0.35 + p.vx;
+        p.angle += p.rotSpeed;
+
+        if (p.y < -20) {
+          p.y = ambientCanvas.height + 20;
+          p.x = Math.random() * ambientCanvas.width;
+        }
+
+        ambientCtx.save();
+        ambientCtx.translate(p.x, p.y);
+        ambientCtx.rotate(p.angle);
+        ambientCtx.globalAlpha = p.alpha;
+
+        if (p.isPetal) {
+          // Soft rose petal shape
+          ambientCtx.fillStyle = "#f29cb8";
+          ambientCtx.beginPath();
+          ambientCtx.ellipse(0, 0, p.r * 1.4, p.r * 0.75, 0, 0, Math.PI * 2);
+          ambientCtx.fill();
+        } else {
+          // Golden bokeh orb
+          const g = ambientCtx.createRadialGradient(0, 0, 0, 0, 0, p.r * 2);
+          g.addColorStop(0, "rgba(255, 232, 163, 0.9)");
+          g.addColorStop(1, "rgba(255, 232, 163, 0)");
+          ambientCtx.fillStyle = g;
+          ambientCtx.beginPath();
+          ambientCtx.arc(0, 0, p.r * 2, 0, Math.PI * 2);
+          ambientCtx.fill();
+        }
+
+        ambientCtx.restore();
+      }
+
+      requestAnimationFrame(drawAmbient);
+    }
+
+    /***********************************************************
+     * 5. INTERACTIVE & AUTO FIREWORKS, CONFETTI & HEARTS
+     ***********************************************************/
+    let particles = [];
+    const palette = ["#f6d365", "#fda085", "#e8b4bc", "#fff8ec", "#ff7aa2", "#ffd166"];
+
+    function launchBurst(x, y, count = 46, includeHearts = false) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.25;
+        const speed = Math.random() * 5.8 + 1.8;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - (includeHearts ? 1.5 : 0.4),
+          size: includeHearts && i % 4 === 0 ? 12 : Math.random() * 3.6 + 1.5,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          alpha: 1,
+          decay: Math.random() * 0.014 + 0.008,
+          gravity: 0.085,
+          type: includeHearts && i % 4 === 0 ? "heart" : Math.random() > 0.45 ? "circle" : "rect",
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.22
+        });
+      }
+    }
+
+    function drawHeart(ctx, x, y, size, color, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(size / 14, size / 14);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, 4);
+      ctx.bezierCurveTo(-8, -4, -12, -10, 0, -14);
+      ctx.bezierCurveTo(12, -10, 8, -4, 0, 4);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animateFX() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.alpha -= p.decay;
+        p.rotation += p.rotSpeed;
+
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        if (p.type === "heart") {
+          drawHeart(fxCtx, p.x, p.y, p.size, p.color, p.alpha);
+        } else if (p.type === "rect") {
+          fxCtx.save();
+          fxCtx.translate(p.x, p.y);
+          fxCtx.rotate(p.rotation);
+          fxCtx.globalAlpha = p.alpha;
+          fxCtx.fillStyle = p.color;
+          fxCtx.fillRect(-p.size, -p.size / 2, p.size * 2, p.size);
+          fxCtx.restore();
+        } else {
+          fxCtx.beginPath();
+          fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          fxCtx.fillStyle = p.color;
+          fxCtx.globalAlpha = p.alpha;
+          fxCtx.fill();
+        }
+      }
+      fxCtx.globalAlpha = 1;
+      requestAnimationFrame(animateFX);
+    }
+
+    // Tap/Click anywhere to burst fireworks
+    document.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button, input, textarea, #customizeModal")) return;
+      const bgMusic = document.getElementById("bgMusic");
+if (bgMusic && bgMusic.paused) {
+  bgMusic.play().catch(() => {});
+}
+      launchBurst(e.clientX, e.clientY, 28, Math.random() > 0.5);
+    });
+
+    // Gentle ambient fireworks
+    setInterval(() => {
+      launchBurst(
+        Math.random() * fxCanvas.width * 0.8 + fxCanvas.width * 0.1,
+        Math.random() * fxCanvas.height * 0.4 + fxCanvas.height * 0.08,
+        28,
+        Math.random() > 0.7
+      );
+    }, 2800);
+
+    /***********************************************************
+     * 6. INTERACTIVE REVEAL & FINALE BUTTONS
+     ***********************************************************/
+    document.getElementById("popAnswerBtn").addEventListener("click", (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+
+      launchBurst(cx, cy, 90, true);
+      setTimeout(() => launchBurst(cx * 0.45, cy * 0.65, 55, true), 240);
+      setTimeout(() => launchBurst(Math.min(fxCanvas.width - 40, cx * 1.5), cy * 0.7, 55, true), 420);
+
+      document.getElementById("answerEnvelope").classList.add("open");
+      e.currentTarget.textContent = "Happy New Year, Madammm jiii🎀";
+      e.currentTarget.classList.remove("pulse-soft");
+    });
+
+    function showReply(emoji, text, grandFinale = false) {
+      const box = document.getElementById("replyMessage");
+      document.getElementById("replyEmoji").textContent = emoji;
+      document.getElementById("replyText").textContent = text;
+      box.classList.remove("hidden");
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (grandFinale) {
+        for (let i = 0; i < 7; i++) {
+          setTimeout(() => {
+            launchBurst(
+              Math.random() * fxCanvas.width * 0.8 + fxCanvas.width * 0.1,
+              Math.random() * fxCanvas.height * 0.55 + fxCanvas.height * 0.12,
+              80,
+              true
+            );
+          }, i * 300);
+        }
+      } else {
+        launchBurst(fxCanvas.width / 2, fxCanvas.height * 0.45, 70, true);
+      }
+    }
+
+    const yesBtn = document.getElementById("yesBtn");
+    if (yesBtn) {
+      yesBtn.addEventListener("click", () => {
+        showReply("🥰", "Best start to 2027 ever! niv hige kushi inda irbekuu madammm jii🎀❤️🥰", true);
+      });
+    }
+
+    const noParentsBtn = document.getElementById("noParentsBtn");
+    if (noParentsBtn) {
+      const dodgeButton = (e) => {
+        if (e) e.preventDefault();
+        const maxX = Math.min(110, window.innerWidth * 0.28);
+        const maxY = 90;
+        const randX = (Math.random() * 2 - 1) * maxX;
+        const randY = (Math.random() * 2 - 1) * maxY;
+        noParentsBtn.style.transform = `translate(${randX}px, ${randY}px)`;
+      };
+      noParentsBtn.addEventListener("mouseenter", dodgeButton);
+      noParentsBtn.addEventListener("touchstart", dodgeButton, { passive: false });
+      noParentsBtn.addEventListener("click", dodgeButton);
+    }
+
+    /***********************************************************
+     * 7. SCROLL REVEAL OBSERVER
+     ***********************************************************/
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.16 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Boot
+    window.addEventListener("resize", resizeCanvases);
+    window.onload = function () {
+      applyConfig();
+      resizeCanvases();
+      drawSky();
+      drawAmbient();
+      animateFX();
+      setTimeout(spawnShootingStar, 1000);
+    };
+  </script>
+  <audio id="bgMusic" src="lana del rey.mp3" loop preload="auto"></audio>
+</body>
+</html>
